@@ -1,0 +1,68 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-windows:
+    name: PowerShell AST, SVG & Pester Verification
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell syntax (AST Parser)
+        shell: powershell
+        run: |
+          $files = @(
+            'src\WebView2NoEdge.psm1',
+            'webview2-tool.ps1',
+            'install.ps1',
+            'tests\WebView2NoEdge.Tests.ps1'
+          )
+          $totalErrors = 0
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file).Path, [ref]$tokens, [ref]$errors)
+            Write-Output "$file -> ParseErrors: $($errors.Count)"
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error $_.Message }
+              $totalErrors += $errors.Count
+            }
+          }
+          if ($totalErrors -gt 0) { exit 1 }
+
+      - name: Validate SVG XML integrity
+        shell: powershell
+        run: |
+          Get-ChildItem -Path 'assets' -Filter '*.svg' | ForEach-Object {
+            [xml]$doc = Get-Content -LiteralPath $_.FullName -Raw
+            if ($doc.DocumentElement.LocalName -ne 'svg') {
+              throw "Invalid SVG root element in $($_.Name)"
+            }
+            Write-Output "SVG OK: $($_.Name)"
+          }
+
+      - name: Run Pester Unit & Contract Suite (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $res = Invoke-Pester -Script 'tests\WebView2NoEdge.Tests.ps1' -ExcludeTag 'LiveNoEdgeMachine' -PassThru
+          Write-Output "PESTER_SUMMARY: Total=$($res.TotalCount) Passed=$($res.PassedCount) Failed=$($res.FailedCount)"
+          if ($res.FailedCount -gt 0 -or $res.PassedCount -eq 0) {
+            exit 1
+          }
+
+      - name: Smoke Test CLI Contract on PowerShell 7 (pwsh)
+        shell: pwsh
+        run: |
+          $raw = & pwsh -NoProfile -ExecutionPolicy Bypass -File 'webview2-tool.ps1' -CheckOnly -Json
+          $parsed = ($raw -join "`n") | ConvertFrom-Json
+          if ([string]::IsNullOrWhiteSpace($parsed.Outcome) -or $null -eq $parsed.Status -or $null -eq $parsed.Probe) {
+            throw "Unexpected JSON contract from webview2-tool.ps1 -CheckOnly -Json"
+          }
+          Write-Output "PWSH7 CLI JSON OK -> Outcome=$($parsed.Outcome), WebView2Version=$($parsed.Status.WebView2Version), COM_HR=$($parsed.Probe.HResultHex)"

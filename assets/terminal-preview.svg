@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="472" viewBox="0 0 960 472" role="img" aria-labelledby="termTitle termDesc">
+  <title id="termTitle">WebView2 No-Edge Tool Terminal Preview</title>
+  <desc id="termDesc">Interactive PowerShell terminal dashboard displaying WebView2 Runtime health, WinVerifyTrust signature status, COM probe HRESULT 0x00000000, Microsoft Edge absence, and menu controls.</desc>
+  <defs>
+    <linearGradient id="winBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <clipPath id="termClip">
+      <rect x="8" y="8" width="944" height="456" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#termClip)">
+    <rect x="8" y="8" width="944" height="456" fill="url(#winBg)"/>
+    <!-- Title Bar -->
+    <rect x="8" y="8" width="944" height="40" fill="#1E293B"/>
+    <circle cx="34" cy="28" r="6" fill="#F87171"/>
+    <circle cx="54" cy="28" r="6" fill="#FBBF24"/>
+    <circle cx="74" cy="28" r="6" fill="#34D399"/>
+    <text x="480" y="32" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="600">Windows Terminal — PowerShell — webview2-tool.ps1</text>
+
+    <!-- Command Line -->
+    <g font-family="Cascadia Code, JetBrains Mono, Consolas, Menlo, monospace" font-size="14">
+      <text x="34" y="78" fill="#38BDF8">PS C:\Webview2&gt;</text>
+      <text x="172" y="78" fill="#F8FAFC">.\webview2-tool.ps1</text>
+
+      <!-- Header Box -->
+      <text x="34" y="110" fill="#22D3EE">+------------------------------------------------------------------+</text>
+      <text x="34" y="130" fill="#38BDF8">|            WEBVIEW2 NO-EDGE TOOL  v1.0.0  (by lehieira)          |</text>
+      <text x="34" y="150" fill="#0EA5E9">|  Evergreen Standalone Runtime | WinVerifyTrust | Live COM Probe  |</text>
+      <text x="34" y="170" fill="#22D3EE">+------------------------------------------------------------------+</text>
+
+      <!-- Live System Snapshot -->
+      <text x="48" y="196" fill="#CBD5E1">Privileges     :</text>
+      <text x="194" y="196" fill="#34D399">Administrator (UAC Elevated)</text>
+
+      <text x="48" y="218" fill="#CBD5E1">WebView2       :</text>
+      <text x="194" y="218" fill="#34D399">Installed v158.0.4370.61 [System]  (COM HR=0x00000000)</text>
+
+      <text x="48" y="240" fill="#CBD5E1">Microsoft Edge :</text>
+      <text x="194" y="240" fill="#34D399">Absent (Clean No-Edge)</text>
+
+      <text x="48" y="262" fill="#CBD5E1">No-Edge Policy :</text>
+      <text x="194" y="262" fill="#34D399">Active (HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate)</text>
+
+      <text x="48" y="284" fill="#CBD5E1">Target Config  :</text>
+      <text x="194" y="284" fill="#94A3B8">Scope=System | Arch=Auto (x64) | WinVerifyTrust=Valid</text>
+
+      <text x="34" y="306" fill="#475569">+------------------------------------------------------------------+</text>
+
+      <!-- Menu Options -->
+      <text x="48" y="332" fill="#F8FAFC">[1] Health Check &amp; Live COM Probe (Read-Only)</text>
+      <text x="48" y="354" fill="#34D399">[2] Smart Install / Repair WebView2 (No-Edge)</text>
+      <text x="48" y="376" fill="#FBBF24">[3] Force Clean Reinstall WebView2 (Evergreen Standalone)</text>
+      <text x="48" y="398" fill="#38BDF8">[4] Apply No-Edge Group Policy Only (HKLM)</text>
+      <text x="48" y="420" fill="#C084FC">[5] Remove No-Edge Group Policy  ·  [6] Export JSON  ·  [0] Exit</text>
+
+      <!-- Prompt -->
+      <text x="48" y="448" fill="#94A3B8">Select an option:</text>
+      <text x="200" y="448" fill="#38BDF8">2</text>
+      <rect x="212" y="435" width="9" height="16" fill="#38BDF8" fill-opacity="0.85"/>
+    </g>
+  </g>
+
+  <rect x="8" y="8" width="944" height="456" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,49 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Customer, database & exported data files
+*.csv
+*.xlsx
+*.xls
+*.sql
+*.dump
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+*.jsonl
+
+# Logs, temporary & backup directories
+*.log
+logs/
+temp/
+tmp/
+backups/
+
+# User uploads & generated diagnostic reports
+uploads/
+public/uploads/
+storage/
+media/
+user_data/
+exports/
+webview2-diagnostic-*.json
+
+# Downloaded installers & archives
+*.exe
+*.msi
+*.cab
+*.zip
+
+# Editor, OS & internal workflow metadata
+.antigravity/
+.specify/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

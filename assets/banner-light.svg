@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">WebView2 No-Edge Tool Banner (Light)</title>
+  <desc id="desc">Install, verify, and maintain Microsoft Edge WebView2 Runtime on Windows without installing the Microsoft Edge browser.</desc>
+  <defs>
+    <linearGradient id="bgGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#ECFEFF"/>
+    </linearGradient>
+    <radialGradient id="glowSky" cx="18%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="85%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLineLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="titleGradLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="70%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="shieldGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <pattern id="gridLight" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#0F172A" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClipLight">
+      <rect x="8" y="8" width="1184" height="304" rx="22"/>
+    </clipPath>
+    <style>
+      .pulse { animation: pulseAnim 2.8s ease-in-out infinite; }
+      @keyframes pulseAnim {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClipLight)">
+    <rect x="8" y="8" width="1184" height="304" fill="url(#bgGradLight)"/>
+    <rect x="8" y="8" width="1184" height="304" fill="url(#gridLight)"/>
+    <rect x="8" y="8" width="1184" height="304" fill="url(#glowSky)"/>
+    <rect x="8" y="8" width="1184" height="304" fill="url(#glowMint)"/>
+    <rect x="8" y="8" width="1184" height="4" fill="url(#accentLineLight)"/>
+
+    <!-- Decorative right-side vector rings -->
+    <circle cx="1090" cy="80" r="145" fill="none" stroke="#0284C7" stroke-opacity="0.11" stroke-width="1.5"/>
+    <circle cx="1090" cy="80" r="102" fill="none" stroke="#0D9488" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle cx="1090" cy="80" r="58" fill="none" stroke="#059669" stroke-opacity="0.16" stroke-width="1.5"/>
+
+    <!-- Left Emblem Card -->
+    <g transform="translate(64, 72)">
+      <rect x="0" y="0" width="176" height="176" rx="28" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+      <!-- App Window Frame -->
+      <rect x="28" y="34" width="120" height="92" rx="12" fill="#F8FAFC" stroke="#0284C7" stroke-opacity="0.65" stroke-width="2"/>
+      <line x1="28" y1="58" x2="148" y2="58" stroke="#0284C7" stroke-opacity="0.3" stroke-width="1.5"/>
+      <circle cx="44" cy="46" r="4" fill="#EF4444"/>
+      <circle cx="58" cy="46" r="4" fill="#F59E0B"/>
+      <circle cx="72" cy="46" r="4" fill="#10B981"/>
+      <!-- Code / WebView lines -->
+      <rect x="44" y="72" width="54" height="8" rx="4" fill="#0284C7" fill-opacity="0.85"/>
+      <rect x="44" y="88" width="84" height="7" rx="3.5" fill="#64748B" fill-opacity="0.38"/>
+      <rect x="44" y="102" width="66" height="7" rx="3.5" fill="#0D9488" fill-opacity="0.65"/>
+      <!-- Verified Shield Badge -->
+      <g transform="translate(106, 98)">
+        <path d="M26 2 L48 11 V28 C48 43 38 54 26 60 C14 54 4 43 4 28 V11 Z" fill="url(#shieldGradLight)" stroke="#FFFFFF" stroke-width="4"/>
+        <path d="M17 30 L23.5 36.5 L36 22.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- Main Typography -->
+    <g transform="translate(278, 86)">
+      <!-- Status eyebrow pill -->
+      <rect x="0" y="0" width="270" height="28" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4.5" fill="#059669" class="pulse"/>
+      <text x="30" y="18.5" fill="#065F46" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">EVERGREEN STANDALONE · NO EDGE</text>
+
+      <!-- Title -->
+      <text x="0" y="84" fill="url(#titleGradLight)" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-0.8">WebView2 No-Edge</text>
+
+      <!-- Subtitle -->
+      <text x="2" y="118" fill="#1E293B" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="19" font-weight="500">Install, repair, and COM-verify Microsoft Edge WebView2 Runtime on Windows —</text>
+      <text x="2" y="143" fill="#475569" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17" font-weight="400">zero browser bloat, WinVerifyTrust signed, and Group Policy locked.</text>
+
+      <!-- Feature Pills -->
+      <g transform="translate(0, 166)">
+        <rect x="0" y="0" width="166" height="32" rx="8" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1"/>
+        <text x="83" y="20.5" text-anchor="middle" fill="#0369A1" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700">WinVerifyTrust PE</text>
+
+        <rect x="178" y="0" width="176" height="32" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+        <text x="266" y="20.5" text-anchor="middle" fill="#0F766E" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700">Live COM HR=0x0</text>
+
+        <rect x="366" y="0" width="174" height="32" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1"/>
+        <text x="453" y="20.5" text-anchor="middle" fill="#047857" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700">x64 · x86 · ARM64</text>
+
+        <rect x="552" y="0" width="178" height="32" rx="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1"/>
+        <text x="641" y="20.5" text-anchor="middle" fill="#4338CA" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700">Interactive TUI+CLI</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="8" y="8" width="1184" height="304" rx="22" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+</svg>
