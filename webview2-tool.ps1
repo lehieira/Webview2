@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-    WebView2 No-Edge Tool — Interactive TUI & CLI utility to install, repair,
+    WebView2 No-Edge Tool - Interactive TUI & CLI utility to install, repair,
     and verify Microsoft Edge WebView2 Runtime without Microsoft Edge browser.
 
 .DESCRIPTION
@@ -72,6 +72,11 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+try {
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12
+} catch {
+}
 
 $modulePath = Join-Path $PSScriptRoot 'src\WebView2NoEdge.psm1'
 if (-not (Test-Path -LiteralPath $modulePath -PathType Leaf)) {
@@ -92,9 +97,16 @@ function Request-ElevatedRelaunch {
         'powershell.exe'
     }
 
-    $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath)
+    $quotedScript = if ($PSCommandPath -match '\s') { '"' + $PSCommandPath + '"' } else { $PSCommandPath }
+    $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $quotedScript)
     if ($null -ne $ForwardArguments -and $ForwardArguments.Count -gt 0) {
-        $argList += $ForwardArguments
+        foreach ($fa in $ForwardArguments) {
+            if ($fa -match '\s' -and -not ($fa.StartsWith('"') -and $fa.EndsWith('"'))) {
+                $argList += ('"' + $fa + '"')
+            } else {
+                $argList += $fa
+            }
+        }
     }
 
     try {

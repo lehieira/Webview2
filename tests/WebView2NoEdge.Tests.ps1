@@ -300,6 +300,24 @@ Describe 'CLI Entry-Point Contract (AC-05)' {
         $null -ne $parsed.Probe | Should Be $true
         $null -ne $parsed.Decision | Should Be $true
     }
+
+    It 'stores all PowerShell scripts and modules as pure ASCII UTF-8 without BOM so PS 5.1 irm | iex parses cleanly' {
+        $psFiles = @(Get-ChildItem $repoRoot -Recurse -File -Include '*.ps1','*.psm1' | Where-Object {
+            $_.FullName -notmatch '\\\.git\\'
+        })
+        $psFiles.Count | Should BeGreaterThan 0
+        foreach ($f in $psFiles) {
+            $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
+            $hasBom = ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
+            $hasBom | Should Be $false
+            ($bytes | Where-Object { $_ -gt 127 }).Count | Should Be 0
+
+            $rawText = [System.Text.Encoding]::UTF8.GetString($bytes)
+            $tokens = $null; $parseErrors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseInput($rawText, [ref]$tokens, [ref]$parseErrors)
+            $parseErrors.Count | Should Be 0
+        }
+    }
 }
 
 Describe 'Live No-Edge Machine Integration Verification (AC-05)' -Tag 'LiveNoEdgeMachine' {
